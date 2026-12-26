@@ -14,7 +14,7 @@ namespace GOS2Improve
     {
         public const string PluginGuid = "com.gos2improve.plugin";
         public const string PluginName = "GOS2 Improve";
-        public const string PluginVersion = "1.0.0";
+        public const string PluginVersion = "1.3.0";
 
         internal static GOS2ImprovePlugin Instance;
         internal static ManualLogSource Log;
@@ -43,11 +43,21 @@ namespace GOS2Improve
         internal static ConfigEntry<bool> EnableTypewriterOpt;
         internal static ConfigEntry<float> TypewriterCharInterval;
 
+        // Stage 2b: Async Scene Load & Transition Speed Acceleration
+        internal static ConfigEntry<bool> EnableSceneLoadOpt;
+        internal static ConfigEntry<bool> EnableOpPreloadIntro;
+        internal static ConfigEntry<bool> EnableTransitionSpeedOpt;
+        internal static ConfigEntry<float> TransitionSpeedMultiplier;
+
         // Stage 4: High-Frequency Logic Optimizations
         internal static ConfigEntry<bool> EnablePlayerOpt;
         internal static ConfigEntry<bool> EnableCollisionOpt;
         internal static ConfigEntry<bool> EnableCursorOpt;
         internal static ConfigEntry<bool> EnableBoss011Opt;
+
+        // Stage 4b: Gameplay QoL & Combat Input Fixes
+        internal static ConfigEntry<bool> ShowPlayerHitbox;
+        internal static ConfigEntry<bool> EnableShiftBurstFix;
 
         internal static string ActiveSwitchProfile;
 
@@ -86,9 +96,26 @@ namespace GOS2Improve
                 TypewriterModule.Initialize(HarmonyInstance);
             }
 
+            if (EnableSceneLoadOpt.Value || EnableOpPreloadIntro.Value)
+            {
+                SceneLoadOptModule.Initialize(HarmonyInstance);
+            }
+
+            if (EnableTransitionSpeedOpt.Value)
+            {
+                TransitionSpeedModule.Initialize(HarmonyInstance);
+            }
+
             if (EnablePlayerOpt.Value || EnableCollisionOpt.Value || EnableCursorOpt.Value || EnableBoss011Opt.Value)
             {
                 LogicOptModule.Initialize(HarmonyInstance);
+            }
+
+            HitboxDisplayModule.Initialize(HarmonyInstance);
+
+            if (EnableShiftBurstFix.Value)
+            {
+                ShiftBurstFixModule.Initialize(HarmonyInstance);
             }
 
             Log.LogInfo(string.Format("[GOS2Improve v{0}] Initialized. Profile: {1}", PluginVersion, ActiveSwitchProfile));
@@ -134,6 +161,15 @@ namespace GOS2Improve
             TypewriterCharInterval = Config.Bind("Stage2_StoryCache", "TypewriterCharInterval", 0.03f,
                 "Seconds per character for typewriter display (matches original 0.03f).");
 
+            EnableSceneLoadOpt = Config.Bind("Stage2_SceneLoad", "EnableSceneLoadOpt", true,
+                "Raise backgroundLoadingPriority to High and uncap VSync during LoadData loading screens.");
+            EnableOpPreloadIntro = Config.Bind("Stage2_SceneLoad", "EnableOpPreloadIntro", false,
+                "Optional: pre-warm 003_Intro during 003_Op (disabled by default since AudioClip streaming makes scene loads fast without extra RAM).");
+            EnableTransitionSpeedOpt = Config.Bind("Stage2_SceneLoad", "EnableTransitionSpeedOpt", true,
+                "Accelerate fade-in / fade-out transition animations and paired Invoke delays synchronously.");
+            TransitionSpeedMultiplier = Config.Bind("Stage2_SceneLoad", "TransitionSpeedMultiplier", 2.8f,
+                "Speed multiplier for fade-in / fade-out transitions and victory/title-call waits (1.0 = stock, 2.8 = fast & crisp).");
+
             EnablePlayerOpt = Config.Bind("Stage4_LogicOpt", "EnablePlayerOpt", true,
                 "Cache Transform.Find lookups and guard redundant SetActive/enabled calls in PlayerController.Update.");
             EnableCollisionOpt = Config.Bind("Stage4_LogicOpt", "EnableCollisionOpt", true,
@@ -142,6 +178,11 @@ namespace GOS2Improve
                 "Cache active scene name and GameObject.Find('GameSystem') in CursorController.Update.");
             EnableBoss011Opt = Config.Bind("Stage4_LogicOpt", "EnableBoss011Opt", true,
                 "Cache lookups in Boss011Controller.Update while strictly preserving RNG order and attack timings.");
+
+            ShowPlayerHitbox = Config.Bind("Stage4_GameplayQoL", "ShowPlayerHitbox", true,
+                "Display an orange exact hurtbox indicator on the player in battle (also toggleable in Option menu or F8).");
+            EnableShiftBurstFix = Config.Bind("Stage4_GameplayQoL", "EnableShiftBurstFix", true,
+                "Fix Shift burst (Skill): instant press trigger, 150ms input buffer, zero wasted charges, anti-softlock watchdog.");
         }
 
         private static string BuildSwitchProfile()
@@ -153,10 +194,14 @@ namespace GOS2Improve
             sb.Append(";cache=").Append(EnableSpriteCache.Value ? "1" : "0");
             sb.Append(";preload=").Append(EnablePreload.Value ? "1" : "0");
             sb.Append(";type=").Append(EnableTypewriterOpt.Value ? "1" : "0");
+            sb.Append(";load=").Append(EnableSceneLoadOpt.Value ? "B" : "-").Append(EnableOpPreloadIntro.Value ? "P" : "-");
+            sb.Append(";fade=").Append(EnableTransitionSpeedOpt.Value ? TransitionSpeedMultiplier.Value.ToString("F1") : "1.0");
             sb.Append(";logic=").Append(EnablePlayerOpt.Value ? "P" : "-")
               .Append(EnableCollisionOpt.Value ? "C" : "-")
               .Append(EnableCursorOpt.Value ? "U" : "-")
               .Append(EnableBoss011Opt.Value ? "B" : "-");
+            sb.Append(";hb=").Append(ShowPlayerHitbox.Value ? "1" : "0");
+            sb.Append(";shift=").Append(EnableShiftBurstFix.Value ? "1" : "0");
             return sb.ToString();
         }
 

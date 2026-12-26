@@ -1,8 +1,8 @@
 {
   "original_bundle_bytes": 903597898,
-  "optimized_bundle_bytes": 899956527,
-  "bundle_saved_bytes": 3641371,
-  "bundle_saved_mib": 3.473,
+  "optimized_bundle_bytes": 899951822,
+  "bundle_saved_bytes": 3646076,
+  "bundle_saved_mib": 3.477,
   "sharedassets19_assets_orig_bytes": 5556584,
   "sharedassets19_assets_new_bytes": 5556584,
   "sharedassets19_ress_orig_bytes": 412881928,
@@ -12,6 +12,23 @@
   "deduplicated_texture_payload_mib": 59.235,
   "pptr_rewrites": 688,
   "objects_modified": 688,
+  "audio_optimization": {
+    "streaming_clips": 71,
+    "compressed_in_memory_clips": 56,
+    "kept_decompress_sfx": 112,
+    "saved_pcm_decode_mib": 1476.36,
+    "modified_assets_files": [
+      "sharedassets0.assets",
+      "sharedassets1.assets",
+      "sharedassets18.assets",
+      "sharedassets19.assets",
+      "sharedassets20.assets",
+      "sharedassets3.assets",
+      "sharedassets4.assets",
+      "sharedassets5.assets",
+      "sharedassets7.assets"
+    ]
+  },
   "a01_verification": {
     "all_21_scenes_identical": true,
     "sleepy_L_frame_exact_match": true,
@@ -28,5 +45,5 @@
       }
     }
   },
-  "output_bundle_sha256": "6680c780ef1b6559cd042bd7ad47a99f5c884de728a81be6921c5a2d330fe884"
+  "output_bundle_sha256": "aaa6bada7e52f771991151f811b9b686b28d12c5b6911bee487ba052ac82ca61"
 }

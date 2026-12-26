@@ -154,6 +154,16 @@ namespace GOS2Improve.Modules
             return normalizedLine[0] == '@' ? LineKind.Command : LineKind.Dialogue;
         }
 
+        internal static void ResetControllerState(MonoBehaviour mb)
+        {
+            if (mb == null) return;
+            ControllerState s;
+            if (_states.TryGetValue(mb.GetInstanceID(), out s))
+            {
+                s.IsTransitioning = false;
+            }
+        }
+
         private static ControllerState GetState(MonoBehaviour mb)
         {
             int id = mb.GetInstanceID();
@@ -386,7 +396,11 @@ namespace GOS2Improve.Modules
                     kind = SafeReadLine(lines, textNum, out line);
                 }
 
-                if (OpWaitFlg.Get(__instance) != 0 || state.IsTransitioning) return false;
+                if (OpWaitFlg.Get(__instance) != 0 || state.IsTransitioning)
+                {
+                    if (!state.IsTransitioning) StoryCacheModule.ScheduleLookaheadPreload(lines, textNum, "OP", eventNo);
+                    return false;
+                }
             }
 
             if (kind == LineKind.EndOfFile) return false;
@@ -691,7 +705,11 @@ namespace GOS2Improve.Modules
                     kind = SafeReadLine(lines, textNum, out line);
                 }
 
-                if (IntroWaitFlg.Get(__instance) != 0 || state.IsTransitioning) return false;
+                if (IntroWaitFlg.Get(__instance) != 0 || state.IsTransitioning)
+                {
+                    if (!state.IsTransitioning) StoryCacheModule.ScheduleLookaheadPreload(lines, textNum, "Intro", eventNo);
+                    return false;
+                }
             }
 
             if (kind == LineKind.EndOfFile) return false;
@@ -843,7 +861,11 @@ namespace GOS2Improve.Modules
                     kind = SafeReadLine(lines, textNum, out line);
                 }
 
-                if (EventWaitFlg.Get(__instance) != 0 || state.IsTransitioning) return false;
+                if (EventWaitFlg.Get(__instance) != 0 || state.IsTransitioning)
+                {
+                    if (!state.IsTransitioning) StoryCacheModule.ScheduleLookaheadPreload(lines, textNum, "Event", eventNo);
+                    return false;
+                }
             }
 
             if (kind == LineKind.EndOfFile) return false;

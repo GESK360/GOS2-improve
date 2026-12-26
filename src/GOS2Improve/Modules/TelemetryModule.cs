@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -155,8 +156,42 @@ namespace GOS2Improve.Modules
                 }
             }
 
+            [StructLayout(LayoutKind.Sequential)]
+            private struct PROCESS_MEMORY_COUNTERS_EX
+            {
+                public uint cb;
+                public uint PageFaultCount;
+                public UIntPtr PeakWorkingSetSize;
+                public UIntPtr WorkingSetSize;
+                public UIntPtr QuotaPeakPagedPoolUsage;
+                public UIntPtr QuotaPagedPoolUsage;
+                public UIntPtr QuotaPeakNonPagedPoolUsage;
+                public UIntPtr QuotaNonPagedPoolUsage;
+                public UIntPtr PagefileUsage;
+                public UIntPtr PeakPagefileUsage;
+                public UIntPtr PrivateUsage;
+            }
+
+            [DllImport("psapi.dll", SetLastError = true)]
+            private static extern bool GetProcessMemoryInfo(IntPtr hProcess, out PROCESS_MEMORY_COUNTERS_EX counters, uint size);
+
+            [DllImport("kernel32.dll")]
+            private static extern IntPtr GetCurrentProcess();
+
             private long SamplePrivateBytes()
             {
+                try
+                {
+                    PROCESS_MEMORY_COUNTERS_EX counters;
+                    uint cb = (uint)Marshal.SizeOf(typeof(PROCESS_MEMORY_COUNTERS_EX));
+                    if (GetProcessMemoryInfo(GetCurrentProcess(), out counters, cb))
+                    {
+                        ulong priv = counters.PrivateUsage.ToUInt64();
+                        if (priv > 0) return (long)priv;
+                        return (long)counters.WorkingSetSize.ToUInt64();
+                    }
+                }
+                catch { }
                 try
                 {
                     _proc.Refresh();
@@ -214,8 +249,8 @@ namespace GOS2Improve.Modules
 
                 string resStr = string.Format("{0}x{1}", Screen.width, Screen.height);
                 int refreshHz = Screen.currentResolution.refreshRate;
-                string note = string.Format("script={0};loadMs={1:F2};spriteMs={2:F2};reason={3}",
-                    ActiveScriptId, TotalLoadMs, TotalSpriteCreateMs, reason);
+                string note = string.Format("script={0};loadMs={1:F2};spriteMs={2:F2};sceneLoadMs={3:F1};reason={4}",
+                    ActiveScriptId, TotalLoadMs, TotalSpriteCreateMs, SceneLoadOptModule.LastSceneLoadMs, reason);
 
                 string row = string.Format(CultureInfo.InvariantCulture,
                     "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11:F2},{12},{13:F2},{14:F2},{15:F2},{16:F2},{17},{18},{19},{20:F2},{21},{22},{23},{24},{25:F2},{26:F2},{27},{28},{29},{30},{31}\r\n",

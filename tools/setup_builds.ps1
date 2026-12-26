@@ -29,7 +29,7 @@ function Copy-Or-Hardlink($src, $dst, [bool]$forceCopy = $false) {
     Copy-Item -Path $src -Destination $dst -Force
 }
 
-function Mirror-CleanGame($targetDir, [bool]$copyDataUnity3d = $false) {
+function Mirror-CleanGame($targetDir, [bool]$copyDataUnity3d = $false, [bool]$useDedupBundle = $false) {
     New-Item -ItemType Directory -Force -Path $targetDir | Out-Null
 
     foreach ($f in $coreExeFiles) {
@@ -54,8 +54,18 @@ function Mirror-CleanGame($targetDir, [bool]$copyDataUnity3d = $false) {
 
     foreach ($f in $coreDataFiles) {
         $src = Join-Path $dataSrc $f
+        $dst = Join-Path $dataDst $f
+        if ($f -eq "data.unity3d" -and $useDedupBundle) {
+            $dedupBundle = Join-Path $WorkspaceDir "builds\03-assets\Guns_of_Succubus2_Data\data.unity3d"
+            if (Test-Path $dedupBundle) {
+                if ((Resolve-Path $dedupBundle).Path -ne $dst) {
+                    Copy-Or-Hardlink $dedupBundle $dst $false
+                }
+                continue
+            }
+        }
         if (Test-Path $src) {
-            Copy-Or-Hardlink $src (Join-Path $dataDst $f) ($copyDataUnity3d -and ($f -eq "data.unity3d"))
+            Copy-Or-Hardlink $src $dst ($copyDataUnity3d -and ($f -eq "data.unity3d"))
         }
     }
     Get-ChildItem -Path $dataSrc -Filter "*.resource" -File | ForEach-Object {
@@ -113,11 +123,21 @@ PreloadLookaheadBlocks = 2
 EnableTypewriterOpt = $($cfg.Typewriter)
 TypewriterCharInterval = 0.03
 
+[Stage2_SceneLoad]
+EnableSceneLoadOpt = $($cfg.SceneLoad)
+EnableOpPreloadIntro = $($cfg.OpPreload)
+EnableTransitionSpeedOpt = $($cfg.FadeOpt)
+TransitionSpeedMultiplier = 2.8
+
 [Stage4_LogicOpt]
 EnablePlayerOpt = $($cfg.LogicOpt)
 EnableCollisionOpt = $($cfg.LogicOpt)
 EnableCursorOpt = $($cfg.LogicOpt)
 EnableBoss011Opt = $($cfg.LogicOpt)
+
+[Stage4_GameplayQoL]
+ShowPlayerHitbox = $($cfg.LogicOpt)
+EnableShiftBurstFix = $($cfg.LogicOpt)
 "@
     Set-Content -Path (Join-Path $bepDst "config\com.gos2improve.plugin.cfg") -Value $cfgContent -Encoding UTF8
 
@@ -139,16 +159,16 @@ EnableBoss011Opt = $($cfg.LogicOpt)
 }
 
 $stages = @(
-    @{ Name = "baseline"; Dir = (Join-Path $WorkspaceDir "baseline"); CopyBundle = $false; Cfg = @{ SaveIsolation="true"; Telemetry="true"; StoryBoundary="false"; SpriteCache="false"; Preload="false"; Typewriter="false"; LogicOpt="false" } },
-    @{ Name = "01-story"; Dir = (Join-Path $WorkspaceDir "builds\01-story"); CopyBundle = $false; Cfg = @{ SaveIsolation="true"; Telemetry="true"; StoryBoundary="true"; SpriteCache="false"; Preload="false"; Typewriter="false"; LogicOpt="false" } },
-    @{ Name = "02-cache"; Dir = (Join-Path $WorkspaceDir "builds\02-cache"); CopyBundle = $false; Cfg = @{ SaveIsolation="true"; Telemetry="true"; StoryBoundary="true"; SpriteCache="true"; Preload="true"; Typewriter="true"; LogicOpt="false" } },
-    @{ Name = "03-assets"; Dir = (Join-Path $WorkspaceDir "builds\03-assets"); CopyBundle = $false; Cfg = @{ SaveIsolation="true"; Telemetry="true"; StoryBoundary="true"; SpriteCache="true"; Preload="true"; Typewriter="true"; LogicOpt="false" } },
-    @{ Name = "04-logic"; Dir = (Join-Path $WorkspaceDir "builds\04-logic"); CopyBundle = $false; Cfg = @{ SaveIsolation="true"; Telemetry="true"; StoryBoundary="true"; SpriteCache="true"; Preload="true"; Typewriter="true"; LogicOpt="true" } }
+    @{ Name = "baseline";  Dir = (Join-Path $WorkspaceDir "baseline");        CopyBundle = $false; UseDedup = $false; Cfg = @{ SaveIsolation="true"; Telemetry="true"; StoryBoundary="false"; SpriteCache="false"; Preload="false"; Typewriter="false"; SceneLoad="false"; OpPreload="false"; FadeOpt="false"; LogicOpt="false" } },
+    @{ Name = "01-story";  Dir = (Join-Path $WorkspaceDir "builds\01-story"); CopyBundle = $false; UseDedup = $false; Cfg = @{ SaveIsolation="true"; Telemetry="true"; StoryBoundary="true";  SpriteCache="false"; Preload="false"; Typewriter="false"; SceneLoad="false"; OpPreload="false"; FadeOpt="false"; LogicOpt="false" } },
+    @{ Name = "02-cache";  Dir = (Join-Path $WorkspaceDir "builds\02-cache"); CopyBundle = $false; UseDedup = $false; Cfg = @{ SaveIsolation="true"; Telemetry="true"; StoryBoundary="true";  SpriteCache="true";  Preload="true";  Typewriter="true";  SceneLoad="true";  OpPreload="false"; FadeOpt="true";  LogicOpt="false" } },
+    @{ Name = "03-assets"; Dir = (Join-Path $WorkspaceDir "builds\03-assets");CopyBundle = $false; UseDedup = $true;  Cfg = @{ SaveIsolation="true"; Telemetry="true"; StoryBoundary="true";  SpriteCache="true";  Preload="true";  Typewriter="true";  SceneLoad="true";  OpPreload="false"; FadeOpt="true";  LogicOpt="false" } },
+    @{ Name = "04-logic";  Dir = (Join-Path $WorkspaceDir "builds\04-logic"); CopyBundle = $false; UseDedup = $true;  Cfg = @{ SaveIsolation="true"; Telemetry="true"; StoryBoundary="true";  SpriteCache="true";  Preload="true";  Typewriter="true";  SceneLoad="true";  OpPreload="false"; FadeOpt="true";  LogicOpt="true"  } }
 )
 
 foreach ($s in $stages) {
     Write-Host "=== Setting up stage: $($s.Name) -> $($s.Dir) ==="
-    Mirror-CleanGame $s.Dir $s.CopyBundle
+    Mirror-CleanGame $s.Dir $s.CopyBundle $s.UseDedup
     Install-BepInExAndConfig $s.Dir $s.Name $s.Cfg
 }
 

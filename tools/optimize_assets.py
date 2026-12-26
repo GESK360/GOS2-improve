@@ -117,7 +117,7 @@ def write_unityfs(path: Path, header, entry_data, block_size=131072):
         u = len(chunk)
         comp = lz4.block.compress(chunk, store_size=False)
         if len(comp) < u:
-            blocks_meta.append((u, len(comp), 0x0003))
+            blocks_meta.append((u, len(comp), 0x0002))
             blocks_payload.append(comp)
         else:
             blocks_meta.append((u, u, 0x0000))
@@ -423,6 +423,88 @@ def main():
         compacted_ress = True
         print(f'Compacted sharedassets19.assets.resS: {orig_ress_bytes:,} -> {len(new_ress):,} B (saved {(orig_ress_bytes - len(new_ress))/1048576:.2f} MiB)')
 
+    # Step 3b: Optimize AudioClip load types across ALL .assets files to eliminate
+    # multi-second Vorbis->PCM decoding stalls (1.44 GiB raw PCM) on scene transitions!
+    #   >= 15.0s (BGM / long ambient loops) -> m_LoadType = 2 (Streaming)
+    #   4.0s .. 15.0s (medium clips)        -> m_LoadType = 1 (CompressedInMemory)
+    #   < 4.0s (short battle/UI SFX)        -> keep m_LoadType = 0 (DecompressOnLoad, zero latency)
+    audio_stats = {
+        'streaming_count': 0,
+        'compressed_in_memory_count': 0,
+        'kept_decompress_count': 0,
+        'saved_pcm_bytes': 0,
+        'modified_assets_files': [],
+    }
+    for item in entry_data:
+        name, eflags, data = item
+        if not name.endswith('.assets') or name == 'sharedassets19.assets':
+            continue
+        env = UnityPy.load(data)
+        changed_file = False
+        for o in env.objects:
+            if o.type.name != 'AudioClip':
+                continue
+            d = o.read_typetree()
+            if d.get('m_CompressionFormat') != 1 or not d.get('m_Resource', {}).get('m_Size', 0):
+                continue
+            dur = float(d.get('m_Length', 0.0))
+            pcm = int(dur * d.get('m_Frequency', 44100) * d.get('m_Channels', 2) * 2)
+            if dur >= 15.0 and d.get('m_LoadType') == 0:
+                d['m_LoadType'] = 2  # Streaming
+                d['m_PreloadAudioData'] = True
+                o.save_typetree(d)
+                audio_stats['streaming_count'] += 1
+                audio_stats['saved_pcm_bytes'] += pcm
+                changed_file = True
+            elif dur >= 4.0 and d.get('m_LoadType') == 0:
+                d['m_LoadType'] = 1  # CompressedInMemory
+                d['m_PreloadAudioData'] = True
+                o.save_typetree(d)
+                audio_stats['compressed_in_memory_count'] += 1
+                audio_stats['saved_pcm_bytes'] += pcm
+                changed_file = True
+            else:
+                audio_stats['kept_decompress_count'] += 1
+        if changed_file:
+            item[2] = env.file.save()
+            audio_stats['modified_assets_files'].append(name)
+
+    # Also apply the same AudioClip optimization inside s19_env (sharedassets19.assets)
+    s19_audio_changed = False
+    for o in s19_env.objects:
+        if o.type.name != 'AudioClip':
+            continue
+        d = o.read_typetree()
+        if d.get('m_CompressionFormat') != 1 or not d.get('m_Resource', {}).get('m_Size', 0):
+            continue
+        dur = float(d.get('m_Length', 0.0))
+        pcm = int(dur * d.get('m_Frequency', 44100) * d.get('m_Channels', 2) * 2)
+        if dur >= 15.0 and d.get('m_LoadType') == 0:
+            d['m_LoadType'] = 2
+            d['m_PreloadAudioData'] = True
+            o.save_typetree(d)
+            audio_stats['streaming_count'] += 1
+            audio_stats['saved_pcm_bytes'] += pcm
+            s19_audio_changed = True
+        elif dur >= 4.0 and d.get('m_LoadType') == 0:
+            d['m_LoadType'] = 1
+            d['m_PreloadAudioData'] = True
+            o.save_typetree(d)
+            audio_stats['compressed_in_memory_count'] += 1
+            audio_stats['saved_pcm_bytes'] += pcm
+            s19_audio_changed = True
+        else:
+            audio_stats['kept_decompress_count'] += 1
+    if s19_audio_changed:
+        audio_stats['modified_assets_files'].append('sharedassets19.assets')
+
+    print(
+        f"Optimized AudioClips across {len(audio_stats['modified_assets_files'])} files: "
+        f"Streaming={audio_stats['streaming_count']}, CompressedInMemory={audio_stats['compressed_in_memory_count']}, "
+        f"KeptDecompress={audio_stats['kept_decompress_count']}, "
+        f"Saved PCM decode={audio_stats['saved_pcm_bytes']/1048576:.1f} MiB"
+    )
+
     # Save modified sharedassets19.assets
     new_s19_bytes = s19_env.file.save()
 
@@ -480,6 +562,13 @@ def main():
         'deduplicated_texture_payload_mib': round(saved_tex_bytes / 1048576, 3),
         'pptr_rewrites': pptr_rewrites,
         'objects_modified': objects_modified,
+        'audio_optimization': {
+            'streaming_clips': audio_stats['streaming_count'],
+            'compressed_in_memory_clips': audio_stats['compressed_in_memory_count'],
+            'kept_decompress_sfx': audio_stats['kept_decompress_count'],
+            'saved_pcm_decode_mib': round(audio_stats['saved_pcm_bytes'] / 1048576, 2),
+            'modified_assets_files': sorted(audio_stats['modified_assets_files']),
+        },
         'a01_verification': {
             'all_21_scenes_identical': scenes_ok,
             'sleepy_L_frame_exact_match': sleepy_l_ok,
