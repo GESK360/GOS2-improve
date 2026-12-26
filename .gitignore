@@ -1,0 +1,38 @@
+# Game copies & large binary build outputs (never commit game binaries/assets)
+baseline/
+builds/
+deps/
+bench/raw/
+*.unity3d
+*.assets
+*.resS
+*.resource
+*.gdelta
+*.exe
+*.dll
+*.pdb
+*.mdb
+*.zip
+*.7z
+*.png
+*.jpg
+*.mp4
+*.wav
+*.ogg
+*.mp3
+
+# Third-party vendored python libs in audit/lib
+audit/lib/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS / IDE / temp
+.DS_Store
+Thumbs.db
+*.user
+*.suo
+*.log
+!audit/run.log
+*.tmp
+GOS2_IsolatedSave/

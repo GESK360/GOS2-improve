@@ -1,0 +1,21 @@
+Running assets.py
+Texture2D 5037 Sprite 5144 TextAsset 96 AnimationClip 608
+Running il.py
+Running detail.py
+dups 902 902 367.0834426879883 groups 772
+sharedassets19.assets 688 59.23456573486328
+resources.assets 36 62.760833740234375
+local 741 135.52180862426758
+image/01_scenario/ 163 0.1631 0.875 156
+image/09_boss/ 90 0.1744 0.6875 80
+image/01_scenario/grenadia_stand_ 19 0.3007 1.375 17
+matches unpacked True
+scripts 94 Counter({'Name': 3129, 'Img': 2887, 'Vector': 2738, 'Icon': 1234, 'SE': 773, 'Event': 561, 'BGM': 206, 'Back': 156, 'FontSize': 63, 'Anim': 30, 'Right2': 1}) unmatched 0 []
+03_other 1 1 0 3 3 0
+02_event 31 29 1 281 190 0
+01_intro 62 52 2 2328 949 0
+Running check.py
+scenario/01_intro/006_06 203 '@Right2:Delete' unknown_command
+scenario/01_intro/009_02 323 '@Event:OffMesageBacks' check_callback
+Counter({('empty_tail', 'Event', 'NextScene'): 81, ('EOF', 'Vector', 'Delete'): 2, ('EOF', 'Event', 'NextScene'): 1, ('empty_tail', 'Event', 'GotoTitle'): 1, ('empty_middle', 'Vector', 'Delete'): 1}) Counter({'Intro_LoadText.OffMesageBacks': 1})
+5109 5117 43

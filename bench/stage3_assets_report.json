@@ -1,0 +1,32 @@
+{
+  "original_bundle_bytes": 903597898,
+  "optimized_bundle_bytes": 899956527,
+  "bundle_saved_bytes": 3641371,
+  "bundle_saved_mib": 3.473,
+  "sharedassets19_assets_orig_bytes": 5556584,
+  "sharedassets19_assets_new_bytes": 5556584,
+  "sharedassets19_ress_orig_bytes": 412881928,
+  "sharedassets19_ress_new_bytes": 350770128,
+  "sharedassets19_ress_saved_mib": 59.234,
+  "deduplicated_textures": 688,
+  "deduplicated_texture_payload_mib": 59.235,
+  "pptr_rewrites": 688,
+  "objects_modified": 688,
+  "a01_verification": {
+    "all_21_scenes_identical": true,
+    "sleepy_L_frame_exact_match": true,
+    "sleepy_R_frame_exact_match": true,
+    "epiroge_events_identical": true,
+    "clip_texture_ids_after": {
+      "38_Sleepy_B_L": {
+        "refs": 116,
+        "unique_tex_ids": 58
+      },
+      "38_Sleepy_B_R": {
+        "refs": 116,
+        "unique_tex_ids": 58
+      }
+    }
+  },
+  "output_bundle_sha256": "6680c780ef1b6559cd042bd7ad47a99f5c884de728a81be6921c5a2d330fe884"
+}

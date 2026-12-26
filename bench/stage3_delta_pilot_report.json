@@ -1,0 +1,258 @@
+{
+  "grenadia_stand_pilot": {
+    "portrait_count": 20,
+    "dimensions": [
+      [
+        785,
+        1024
+      ]
+    ],
+    "bases_selected": {
+      "785x1024": "image/01_scenario/grenadia_stand_0001"
+    },
+    "orig_raw_rgba_mib": 61.328,
+    "delta_raw_plus_index_mib": 31.048,
+    "raw_reduction_pct": 49.37,
+    "orig_lz4_mib": 15.618,
+    "gdelta_file_mib": 8.088,
+    "lz4_reduction_pct": 48.21,
+    "meets_40pct_threshold_raw": true,
+    "meets_40pct_threshold_lz4": true,
+    "a02_bit_exact_checks": 60,
+    "a02_mismatches": 0,
+    "recon_median_ms": 12.986,
+    "recon_p95_ms": 37.366,
+    "recon_max_ms": 67.034,
+    "per_portrait": [
+      {
+        "path": "image/01_scenario/grenadia_stand_0000",
+        "is_base": false,
+        "is_full": false,
+        "changed_tiles": 2,
+        "total_tiles": 800,
+        "changed_tile_pct": 0.25,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 8.0,
+        "delta_lz4_kb": 5.0
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0001",
+        "is_base": true,
+        "is_full": true,
+        "changed_tiles": 0,
+        "total_tiles": 800,
+        "changed_tile_pct": 0.0,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 3140.0,
+        "delta_lz4_kb": 803.2
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0002",
+        "is_base": false,
+        "is_full": false,
+        "changed_tiles": 2,
+        "total_tiles": 800,
+        "changed_tile_pct": 0.25,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 8.0,
+        "delta_lz4_kb": 4.9
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0003",
+        "is_base": false,
+        "is_full": false,
+        "changed_tiles": 11,
+        "total_tiles": 800,
+        "changed_tile_pct": 1.38,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 44.0,
+        "delta_lz4_kb": 35.2
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0004",
+        "is_base": false,
+        "is_full": false,
+        "changed_tiles": 11,
+        "total_tiles": 800,
+        "changed_tile_pct": 1.38,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 44.0,
+        "delta_lz4_kb": 35.1
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0005",
+        "is_base": false,
+        "is_full": false,
+        "changed_tiles": 12,
+        "total_tiles": 800,
+        "changed_tile_pct": 1.5,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 48.0,
+        "delta_lz4_kb": 38.6
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0006",
+        "is_base": false,
+        "is_full": false,
+        "changed_tiles": 12,
+        "total_tiles": 800,
+        "changed_tile_pct": 1.5,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 48.0,
+        "delta_lz4_kb": 38.9
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0007",
+        "is_base": false,
+        "is_full": false,
+        "changed_tiles": 12,
+        "total_tiles": 800,
+        "changed_tile_pct": 1.5,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 48.0,
+        "delta_lz4_kb": 38.6
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0008",
+        "is_base": false,
+        "is_full": false,
+        "changed_tiles": 12,
+        "total_tiles": 800,
+        "changed_tile_pct": 1.5,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 48.0,
+        "delta_lz4_kb": 38.1
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0009",
+        "is_base": false,
+        "is_full": false,
+        "changed_tiles": 12,
+        "total_tiles": 800,
+        "changed_tile_pct": 1.5,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 48.0,
+        "delta_lz4_kb": 38.2
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0010",
+        "is_base": false,
+        "is_full": false,
+        "changed_tiles": 12,
+        "total_tiles": 800,
+        "changed_tile_pct": 1.5,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 48.0,
+        "delta_lz4_kb": 38.0
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0011",
+        "is_base": false,
+        "is_full": true,
+        "changed_tiles": 725,
+        "total_tiles": 800,
+        "changed_tile_pct": 90.62,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 3140.0,
+        "delta_lz4_kb": 794.4
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0012",
+        "is_base": false,
+        "is_full": true,
+        "changed_tiles": 725,
+        "total_tiles": 800,
+        "changed_tile_pct": 90.62,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 3140.0,
+        "delta_lz4_kb": 795.4
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0013",
+        "is_base": false,
+        "is_full": true,
+        "changed_tiles": 725,
+        "total_tiles": 800,
+        "changed_tile_pct": 90.62,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 3140.0,
+        "delta_lz4_kb": 793.2
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0014",
+        "is_base": false,
+        "is_full": true,
+        "changed_tiles": 725,
+        "total_tiles": 800,
+        "changed_tile_pct": 90.62,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 3140.0,
+        "delta_lz4_kb": 793.2
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0015",
+        "is_base": false,
+        "is_full": true,
+        "changed_tiles": 725,
+        "total_tiles": 800,
+        "changed_tile_pct": 90.62,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 3140.0,
+        "delta_lz4_kb": 793.2
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0016",
+        "is_base": false,
+        "is_full": true,
+        "changed_tiles": 725,
+        "total_tiles": 800,
+        "changed_tile_pct": 90.62,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 3140.0,
+        "delta_lz4_kb": 793.3
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0018",
+        "is_base": false,
+        "is_full": true,
+        "changed_tiles": 708,
+        "total_tiles": 800,
+        "changed_tile_pct": 88.5,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 3140.0,
+        "delta_lz4_kb": 801.6
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0019",
+        "is_base": false,
+        "is_full": true,
+        "changed_tiles": 708,
+        "total_tiles": 800,
+        "changed_tile_pct": 88.5,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 3140.0,
+        "delta_lz4_kb": 801.8
+      },
+      {
+        "path": "image/01_scenario/grenadia_stand_0020",
+        "is_base": false,
+        "is_full": true,
+        "changed_tiles": 708,
+        "total_tiles": 800,
+        "changed_tile_pct": 88.5,
+        "orig_raw_kb": 3140.0,
+        "delta_raw_kb": 3140.0,
+        "delta_lz4_kb": 800.2
+      }
+    ]
+  },
+  "boss_09_audit": {
+    "count": 102,
+    "dimensions": {
+      "1570x2048 (RGBA32)": 102
+    },
+    "total_raw_mib": 1251.09,
+    "total_lz4_mib": 191.06,
+    "recommendation": "image/09_boss textures are 1570x2048 RGBA32 (12.27 MiB uncompressed each). Keep full resolution for zoomed CG/gallery view; generate 512px-height thumbnails (~1.0 MiB RGBA32 each -> ~92% RAM savings) only for list/thumbnail UI when displayed small."
+  }
+}
