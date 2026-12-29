@@ -1,8 +1,13 @@
 
+
 这个是梦魔之枪1链接：https://pan.baidu.com/s/1JlYXt4Q-yImcqFCqvxTKsg 提取码：n4cm     
+
 这个是梦魔之枪2(已打优化补丁)链接：https://pan.baidu.com/s/1KRvNqEyzJyXZGEwLgpbnLQ?pwd=jmsa 提取码: jmsa 
+
 梦魔之音 SOS https://pan.baidu.com/s/1NfdHebgLo78raS8cFF0dxw?pwd=2kv2 提取码: 2kv2
+
 【[PC|ACT|汉化] 天娜觉醒（附下载链接）-哔哩哔哩】 https://b23.tv/YE9C3am
+
 圣诞魅魔
 百度: https://pan.baidu.com/s/1BiTBaUBlcvXmuAb7yI_Sfg?pwd=8fg4
  夸克：https://pan.quark.cn/s/3afb650b326d?pwd=aDY5
